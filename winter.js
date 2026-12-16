@@ -18,10 +18,26 @@ function fitExpandedPhoto(){const img=el('big');if(img.hidden||!img.naturalWidth
 }
 el('big').addEventListener('load',fitExpandedPhoto);
 addEventListener('resize',fitExpandedPhoto);
-function openPhoto(i){const n=photoItems.length||stills.length;photoIndex=((i%n)+n)%n;const x=photoItems[photoIndex];el('photoPosition').textContent=(photoIndex+1)+' / '+n;el('nextPhoto').hidden=false;el('big').hidden=false;el('sample').hidden=true;el('big').alt=x?'你选择的回忆照片':'冬夜插画示例';el('big').src=x?.url??still(photoIndex).toDataURL('image/jpeg',.92);spot.hidden=false;fitExpandedPhoto();if(!reduced)el('big').animate([{opacity:.1,transform:'scale(.68) rotate(-4deg)'},{opacity:1,transform:'scale(1)'}],{duration:430,easing:'cubic-bezier(.15,.85,.25,1)'});el('close').focus()}
+let photoCloseTimer=null,gesturePhotoOpen=false;
+function cancelGesturePhotoClose(){
+ if(photoCloseTimer!==null){clearTimeout(photoCloseTimer);photoCloseTimer=null;}
+ gesturePhotoOpen=false;
+}
+function scheduleGesturePhotoClose(){
+ if(!gesturePhotoOpen||spot.hidden)return;
+ photoCloseTimer=setTimeout(()=>{
+  photoCloseTimer=null;
+  if(gesturePhotoOpen&&!spot.hidden){
+   closePhoto();
+   notice.textContent='照片已收起，捏合看下一张';
+  }
+ },2000);
+ notice.textContent='松开 2 秒后收起，再捏合可换下一张';
+}
+function openPhoto(i,byGesture=false){cancelGesturePhotoClose();gesturePhotoOpen=byGesture;const n=photoItems.length||stills.length;photoIndex=((i%n)+n)%n;const x=photoItems[photoIndex];el('photoPosition').textContent=(photoIndex+1)+' / '+n;el('nextPhoto').hidden=false;el('big').hidden=false;el('sample').hidden=true;el('big').alt=x?'你选择的回忆照片':'冬夜插画示例';el('big').src=x?.url??still(photoIndex).toDataURL('image/jpeg',.92);spot.hidden=false;fitExpandedPhoto();if(!reduced)el('big').animate([{opacity:.1,transform:'scale(.68) rotate(-4deg)'},{opacity:1,transform:'scale(1)'}],{duration:430,easing:'cubic-bezier(.15,.85,.25,1)'});el('close').focus()}
 const wishes=['愿你在忙碌里，也有时间看一场雪。','愿今年的努力，都在明年开花。','愿你想见的人，刚好也想见你。','愿你出门有风景，回家有暖灯。'];
-function openWish(){el('big').hidden=true;el('nextPhoto').hidden=true;el('photoPosition').textContent='';const msg=el('sample');msg.hidden=false;msg.classList.add('wish');msg.textContent=wishes[wishIndex++%wishes.length];spot.hidden=false;el('close').focus()}
-function closePhoto(restore=true){if(!spot.hidden){spot.hidden=true;if(restore)el('focus').focus()}}
+function openWish(){cancelGesturePhotoClose();el('big').hidden=true;el('nextPhoto').hidden=true;el('photoPosition').textContent='';const msg=el('sample');msg.hidden=false;msg.classList.add('wish');msg.textContent=wishes[wishIndex++%wishes.length];spot.hidden=false;el('close').focus()}
+function closePhoto(restore=true){cancelGesturePhotoClose();if(!spot.hidden){spot.hidden=true;if(restore)el('focus').focus()}}
 el('close').onclick=()=>closePhoto();spot.onclick=e=>{if(e.target===spot)closePhoto()};el('focus').onclick=el('nextPhoto').onclick=()=>openPhoto(photoIndex+1);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
 el('photos').onchange=e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/')).slice(0,10);if(!files.length)return;for(const p of photoItems)URL.revokeObjectURL(p.url);photoItems=files.map(f=>{const url=URL.createObjectURL(f),img=new Image();const item={url,img};img.onload=()=>{const small=surface(168,126),ratio=Math.max(168/img.naturalWidth,126/img.naturalHeight),w=img.naturalWidth*ratio,h=img.naturalHeight*ratio;small.drawImage(img,(168-w)/2,(126-h)/2,w,h);item.thumb=small.canvas};img.src=url;return item});photoIndex=-1;closePhoto(false);setTree(1);notice.textContent='已添加 '+photoItems.length+' 张照片，仅保留在本页';e.target.value=''};
@@ -45,16 +61,16 @@ function handleHand(p){
  if(!p){releaseFrames=0;lastX=null;candidate='';accepted='';count=0;if(lastSignal!=='none'){notice.textContent='把一只手放进摄像头画面';lastSignal='none'}return;}
  const x=1-p[9].x;if(lastX!==null&&spot.hidden)wanted+=Math.max(-.045,Math.min(.045,x-lastX))*6;lastX=x;
  const ratio=dist(p[4],p[8])/Math.max(.015,dist(p[0],p[9]));
- if(pinchHeld){releaseFrames=ratio>.44?releaseFrames+1:0;if(releaseFrames>=2){pinchHeld=false;releaseFrames=0;if(accepted==='pinch')accepted='';}}
+ if(pinchHeld){releaseFrames=ratio>.44?releaseFrames+1:0;if(releaseFrames>=2){pinchHeld=false;releaseFrames=0;if(accepted==='pinch')accepted='';scheduleGesturePhotoClose();}}
  const g=classify(p);if(candidate===g)count++;else{candidate=g;count=1}
  if(count<3||accepted===g)return;
  if(g==='pinch'&&pinchHeld)return;
  accepted=g;lastSignal=g;
  if(g==='fist'){closePhoto(false);setTree(0);notice.textContent='识别到握拳：聚合'}
- if(g==='open'){setTree(1);if(spot.hidden){notice.textContent='识别到张掌：散开'}else notice.textContent='已松开，再捏合查看下一张'}
- if(g==='pinch'){setTree(1);pinchHeld=true;releaseFrames=0;openPhoto(photoIndex+1);notice.textContent='松开后可再捏'}
+ if(g==='open'){setTree(1);if(spot.hidden){notice.textContent='识别到张掌：散开'}else if(photoCloseTimer===null)notice.textContent='已松开，再捏合查看下一张'}
+ if(g==='pinch'){setTree(1);pinchHeld=true;releaseFrames=0;openPhoto(photoIndex+1,true);notice.textContent='松开后 2 秒自动收起'}
  if(g==='peace'){openWish();notice.textContent='识别到 V 手势：拆开一条祝福'}
- if(g==='neutral')notice.textContent='手势已开启：移动手掌可旋转';
+ if(g==='neutral'&&photoCloseTimer===null)notice.textContent='手势已开启：移动手掌可旋转';
 }
 function detect(now){
  if(!stream||(!worker&&!tracker)||busy||document.hidden||video.readyState<2||now-detectAt<(worker?72:155)||video.currentTime===lastVideo)return;
@@ -73,7 +89,7 @@ async function makeWorker(){
  }catch(err){w?.terminate();throw err}finally{URL.revokeObjectURL(url)}
 }
 async function makeFallback(){const {HandLandmarker,FilesetResolver}=await import(runtime+'/vision_bundle.mjs');const files=await FilesetResolver.forVisionTasks(runtime+'/wasm');return await HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:model,delegate:'CPU'},runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:.55,minTrackingConfidence:.55})}
-function stopCamera(){epoch++;stream?.getTracks().forEach(t=>t.stop());stream=null;worker?.terminate();worker=null;tracker?.close();tracker=null;busy=false;video.srcObject=null;video.hidden=true;lastVideo=-1;lastX=null;candidate=accepted=lastSignal='';count=0;pinchHeld=false;releaseFrames=0;cam.lastElementChild.textContent='开手势';cam.setAttribute('aria-label','开启摄像头手势');notice.textContent='摄像头已关闭'}
+function stopCamera(){cancelGesturePhotoClose();epoch++;stream?.getTracks().forEach(t=>t.stop());stream=null;worker?.terminate();worker=null;tracker?.close();tracker=null;busy=false;video.srcObject=null;video.hidden=true;lastVideo=-1;lastX=null;candidate=accepted=lastSignal='';count=0;pinchHeld=false;releaseFrames=0;cam.lastElementChild.textContent='开手势';cam.setAttribute('aria-label','开启摄像头手势');notice.textContent='摄像头已关闭'}
 cam.onclick=async()=>{if(stream&&!starting){stopCamera();return}if(starting)return;if(!globalThis.isSecureContext||!navigator.mediaDevices?.getUserMedia){notice.textContent='需要在 Chrome/Edge 的 HTTPS 或 localhost 页面开启摄像头';return}
  starting=true;cam.disabled=true;const id=++epoch;notice.textContent='正在启动手势…';
  try{const incoming=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:360}},audio:false});if(id!==epoch){incoming.getTracks().forEach(t=>t.stop());return;}stream=incoming;video.srcObject=incoming;video.hidden=false;await video.play();
