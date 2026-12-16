@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07172b"><title>冬夜魔法 · 手势圣诞树</title>
+<meta name="description" content="拆开一封雪夜来信，在极光下用手势点亮圣诞树，收藏你的冬日瞬间。">
+<link rel="stylesheet" href="./winter.css">
+<section id="envelopeIntro" class="intro" aria-labelledby="introTitle">
+ <svg class="sprig" viewBox="0 0 360 360" aria-hidden="true">
+ <defs>
+ <g id="fir" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round">
+ <path d="M0 0Q60 33 124 21"/>
+ <path d="M0 0.0q11 0 26 8 M0 0.0q9 0 20 -13"/><path d="M7 3.6q12 0 28 9 M7 3.6q10 0 22 -13"/><path d="M14 6.9q13 0 31 9 M14 6.9q11 0 24 -14"/><path d="M21 9.9q13 0 32 10 M21 9.9q11 0 25 -14"/><path d="M28 12.6q14 0 33 11 M28 12.6q12 0 26 -15"/><path d="M35 15.0q14 0 34 12 M35 15.0q12 0 27 -15"/><path d="M42 17.2q14 0 34 12 M42 17.2q12 0 27 -15"/><path d="M49 19.1q14 0 34 13 M49 19.1q12 0 26 -16"/><path d="M56 20.6q13 0 32 14 M56 20.6q11 0 26 -16"/><path d="M63 21.9q13 0 31 15 M63 21.9q11 0 24 -17"/><path d="M70 22.9q12 0 29 15 M70 22.9q10 0 23 -17"/><path d="M77 23.6q11 0 26 16 M77 23.6q9 0 21 -17"/><path d="M84 24.1q10 0 24 17 M84 24.1q8 0 19 -18"/><path d="M91 24.2q9 0 21 18 M91 24.2q7 0 16 -18"/><path d="M98 24.1q7 0 18 18 M98 24.1q6 0 14 -19"/><path d="M105 23.6q6 0 15 19 M105 23.6q5 0 12 -19"/>
+ </g>
+ <g id="pine-corner">
+ <g fill="none" stroke="currentColor"><path d="M356 4Q276 180 68 211M291 102Q218 128 133 104M287 101Q301 206 248 260" stroke-width="2"/></g>
+ <use href="#fir" transform="translate(282 107) rotate(171) scale(.88)"/><use href="#fir" transform="translate(312 69) rotate(182) scale(1.38)"/><use href="#fir" transform="translate(340 36) rotate(193) scale(1.42)"/>
+ <use href="#fir" transform="translate(237 149) rotate(143) scale(1.23)"/><use href="#fir" transform="translate(175 181) rotate(158) scale(1.08)"/><use href="#fir" transform="translate(234 155) rotate(168) scale(.72)"/>
+ <use href="#fir" transform="translate(307 83) rotate(67) scale(1.45)"/><use href="#fir" transform="translate(285 156) rotate(96) scale(1.12)"/><use href="#fir" transform="translate(300 113) rotate(110) scale(.98)"/>
+ <g fill="#9a342a"><circle cx="229" cy="119" r="7"/><circle cx="243" cy="125" r="6"/><circle cx="231" cy="132" r="5"/><circle cx="281" cy="161" r="5"/><circle cx="271" cy="155" r="6"/><circle cx="316" cy="70" r="6.5"/></g>
+ <g fill="#c79b51"><path id="spark" d="M0-14Q1-1 9 0Q1 1 0 14Q-1 1-9 0Q-1-1 0-14"/><use href="#spark" x="77" y="127"/><use href="#spark" x="175" y="227"/><use href="#spark" x="108" y="50"/><use href="#spark" x="314" y="281"/></g>
+ </g>
+ </defs>
+ <use href="#pine-corner"/></svg>
+ <svg class="sprig lower" viewBox="0 0 360 360" aria-hidden="true"><use href="#pine-corner"/></svg>
+ <div class="intro-wrap">
+  <p class="intro-kicker">CHRISTMAS POST</p>
+  <h2 id="introTitle">有一封圣诞信给你</h2>
+  <p id="introHint" class="intro-guide" aria-live="polite">点封印，拆信</p>
+  <div class="mail-stage">
+   <div id="christmasEnvelope" class="mail" data-open="false">
+    <div class="mail-back" aria-hidden="true"></div>
+    <div class="mail-lid" aria-hidden="true"></div>
+    <article id="christmasLetter" class="letter" aria-hidden="true" inert>
+     <button id="openCard" type="button" class="cover-card" aria-label="翻开冬日贺卡">
+      <svg viewBox="0 -6 180 157" aria-hidden="true">
+       <defs><clipPath id="moon-snow-circle"><circle cx="91" cy="70" r="54"/></clipPath><linearGradient id="night-ink" x2="0" y2="1"><stop stop-color="#1b2a47"/><stop offset="1" stop-color="#475876"/></linearGradient><g id="post-pine"><path d="M0-18-8-7h4l-8 9h6l-9 8h30l-9-8h6l-8-9h4Z" fill="currentColor"/><path d="M0 9v6" stroke="#564e43" stroke-width="2"/></g></defs>
+       <circle cx="91" cy="70" r="54" fill="url(#night-ink)" stroke="#c7a56d" stroke-width="1.1"/>
+       <g clip-path="url(#moon-snow-circle)">
+        <path d="M124 25a14 14 0 1 0 9 21 12 12 0 0 1-9-21Z" fill="#f8d995"/>
+        <path d="M29 99 59 58l19 22 18-11 27 26 24-21 17 25v34H29Z" fill="#98a8be"/>
+        <path d="M31 106q37-29 68-8t60-4v44H31Z" fill="#e4e5df"/><path d="M25 120q40-20 66-7t77-9v37H25Z" fill="#fffae9"/>
+        <g fill="#fff5c8"><circle cx="63" cy="49" r="1.6"/><circle cx="79" cy="32" r="1"/><circle cx="99" cy="49" r="1.2"/><circle cx="74" cy="65" r="1.25"/><circle cx="111" cy="58" r="1.3"/><circle cx="139" cy="63" r="1.25"/><circle cx="87" cy="57" r=".85"/><circle cx="57" cy="57" r=".8"/><circle cx="82" cy="42" r="1.2"/></g>
+        <g color="#406255"><use href="#post-pine" transform="translate(53 103) scale(.76)"/><use href="#post-pine" transform="translate(65 108) scale(.6)"/><use href="#post-pine" transform="translate(126 105) scale(.85)"/><use href="#post-pine" transform="translate(140 109) scale(.65)"/></g>
+        <path d="M81 105v14h26v-14l-13-10Z" fill="#b46e57"/><path d="m77 107 17-15 17 15" fill="none" stroke="#fff5dd" stroke-width="4"/><path d="M91 109h6v6h-6Z" fill="#ffe494"/>
+       </g>
+       <g fill="none" stroke="#bf9a63" stroke-width="1"><path d="M13 105q29 14 49 30m-40-25 6-9m-2 12-8 3m17 1v-9m4 12-8 6m14-2 1-9m90 10q14-15 30-18m-23 13 1-11m5 7 10 2m-2-7 1-8"/><path d="M154 25h14m-7-7v14m-5-12 10 10m0-10-10 10"/></g>
+      <g fill="#c5944c"><use href="#spark" transform="translate(37 55) scale(.47)"/><use href="#spark" transform="translate(84 44) scale(.4)"/><use href="#spark" transform="translate(156 67) scale(.62)"/><use href="#spark" transform="translate(101 15) scale(.28)"/></g>
+       <path d="M31 12A15 15 0 1 0 38 29A13 13 0 0 1 31 12Z" fill="#dbb46c"/>
+      </svg>
+      <strong>冬日来信</strong><small>点一下，翻开贺卡</small>
+     </button>
+     <div id="innerCard" class="inner-card" aria-hidden="true" inert>
+      <p class="letter-top">DEAR YOU</p>
+      <p><strong>圣诞快乐</strong></p>
+      <p class="letter-message">接下来是雪花，是圣诞节，<br>也是崭新的一年。<br>愿你的冬夜有星光，<br>也有值得珍藏的小事。</p>
+      <button id="enterTree" class="enter-tree" type="button">点亮圣诞树</button>
+     </div>
+    </article>
+    <div class="mail-face" aria-hidden="true"></div>
+    <button id="openSeal" class="seal-btn" type="button" aria-label="拆开圣诞信封" aria-expanded="false" aria-controls="christmasLetter"><span aria-hidden="true"><svg viewBox="0 0 40 40"><defs><path id="twig" d="M20 20V3m-5 4 5 5 5-5m-9 6 4 4 4-4"/></defs><use href="#twig" transform="rotate(0 20 20)"/><use href="#twig" transform="rotate(60 20 20)"/><use href="#twig" transform="rotate(120 20 20)"/><use href="#twig" transform="rotate(180 20 20)"/><use href="#twig" transform="rotate(240 20 20)"/><use href="#twig" transform="rotate(300 20 20)"/><circle cx="20" cy="20" r="3" fill="#982420"/></svg></span></button>
+   </div>
+  </div>
+  <button id="skipIntro" class="skip-intro" type="button">直接看树</button>
+  <button id="introMusic" class="music-switch" type="button" aria-pressed="true">音乐：开</button>
+ </div>
+</section>
+<div id="treeReveal" class="reveal-dark" hidden>
+ <canvas id="sparkTrail" aria-label="一束金色星光从树底绕向树顶"></canvas>
+ <button type="button" id="skipLight">跳过</button>
+</div>
+<audio id="winterMusic" src="./winter-letter.mp3" preload="none" loop></audio>
+<main id="treeApp" aria-hidden="true" inert>
+<canvas id="scene" aria-label="立体金色粒子圣诞树"></canvas>
+<header class="top"><h1><i>✦</i> Winter Magic</h1><div class="top-actions"><button id="treeMusic" class="music-switch" type="button" aria-pressed="true">音乐：开</button><button id="replayIntro" class="replay-intro" type="button">重开信封</button></div></header><div class="lab"><button id="turbo" type="button" aria-pressed="false">加速</button><label>展开 <output id="spreadValue">0%</output><input id="spread" type="range" min="0" max="100" value="0" aria-label="展开程度"></label></div>
+<video id="camera" class="camera" playsinline muted hidden aria-label="本机摄像头预览"></video>
+<div class="controls">
+<div class="row"><button id="cam" class="primary" type="button" aria-label="开启摄像头手势"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h13v12H2zM15 10l6-3v10l-6-3"/></svg><span>开手势</span></button><button id="mode" type="button" aria-label="切换圣诞树聚散"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m16 0V4h-4M4 16v4h4m8 0h4v-4M12 8v8m-4-4h8"/></svg><span>展开</span></button><input class="file" id="photos" type="file" accept="image/*" multiple><label for="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span>加照片</span></label><button id="focus" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M16 7a1 1 0 1 0 0 .1"/></svg><span>看照片</span></button><button id="hueMode" type="button" aria-label="切换配色" title="切换自动流光或固定配色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c5 0-2-6 5-6 7 0 5-12-5-12zM7 11h.6M10 7h.6M15 7h.6M18 11h.6"/></svg><span>流光</span></button><button id="quality" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>轻量</span></button></div>
+<div class="guide" aria-label="手势速查"><span>握拳聚树</span><span>张掌展开</span><span>平移旋转</span><span>捏合换图</span><span>比 V 看祝福</span></div>
+<p class="help status" id="status" role="status" aria-live="polite">拖动旋转 · 张掌或点「展开」看星海</p>
+</div>
+<div id="spot" class="photo" role="dialog" aria-label="照片预览" aria-modal="true" hidden><figure><img id="big" alt="你选择的回忆照片" hidden><div id="sample" class="sample">Merry<br>Christmas</div><div class="row"><button id="nextPhoto" type="button">下一张照片</button><button id="close" type="button">关闭</button></div><small id="photoPosition" aria-live="polite"></small></figure></div>
+</main>
+<script src="./scene.js"></script>
+<script src="./winter.js"></script>
+</html>
